@@ -1,0 +1,69 @@
+-- Question 1 — Count Patients per Ward 
+--Display the number of patients assigned to each ward.
+
+select w.Name as wardName  ,COUNT(p.Id) as patientCount
+from Patients p inner join Wards w
+on p.WardId = w.Id
+group by w.Name
+
+-- Question 2 — Calculate the Average Consultant Salary
+-- Display the average salary of all consultants.
+
+select Avg(salary) as calcAvgSalary
+from Consultants
+
+-- Question 3 — Display Salary Statistics for Consultants
+-- Display the minimum, maximum, average, and total consultant salaries.
+
+select AVG(Salary) as AvgSalary , MIN(Salary) as MinSalary , MAX(Salary) as MaxSalary , sum(Salary) as totalsalary
+from Consultants
+
+-- Question 4 — Count Patients by Ward
+-- Display the ward ID and number of patients in each ward, sorted from highest to lowest.
+
+select w.Id , count(p.id) as TotalPatientsInWard
+from Patients p inner join Wards w
+on p.WardId = w.Id
+group by w.id
+order by totalPatientsInWard desc
+
+
+-- Question 5 — Medication Quantity per Patient
+-- Display the total medication quantity administered to each patient.
+
+select p.Id ,p.Name , Sum(da.Quantity)
+from Patients p inner join DrugAdministrations da
+on p.Id = da.PatientId
+group by p.Id , p.Name
+
+
+-- Question 6 — Medication Administrations per Patient
+-- Display each patient ID together with the number of medication administrations they received.
+
+
+select p.Id ,p.Name , count(da.Quantity)
+from Patients p inner join DrugAdministrations da
+on p.Id = da.PatientId
+group by p.Id , p.Name
+
+
+--Question 7 — Patients per Ward with Ward Names
+-- Display every ward together with the number of patients assigned to it, including wards with no patients.
+
+select w.name , count(p.id)
+from wards w left join Patients p
+on p.WardId = w.Id
+group by w.Name
+
+
+-- Question 8 — Average Nurse Salary per Ward
+-- Display each ward together with the average salary of nurses serving in that ward.
+
+select w.id, w.name , AVG(Salary)
+from Wards w inner join Nurses n
+on n.ServesInWardId = w.id
+group by w.id , w.name
+
+
+
+
